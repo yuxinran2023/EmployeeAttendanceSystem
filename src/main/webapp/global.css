@@ -1,0 +1,242 @@
+/* 全局样式重置：消除默认边距和内边距 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+/* 顶部导航（左上侧：返回首页+退出登录，深色背景突出） */
+.top-nav {
+    background-color: #2E5EAA; /* 深baby蓝，突出导航 */
+    padding: 12px 20px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.top-nav-btn {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-right: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.top-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* 主体布局：左侧竖排导航 + 右侧内容（核心布局） */
+.main-layout {
+    display: flex;
+    height: calc(100vh - 46px); /* 减去顶部导航高度，充满剩余视口 */
+}
+
+/* 左侧竖排导航（深色背景突出） */
+.left-nav {
+    width: 200px;
+    background-color: #2E5EAA; /* 与顶部导航同色，保持统一 */
+    padding-top: 30px;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0; /* 防止导航栏被挤压变形 */
+}
+
+.left-nav-link {
+    display: block; /* 块级元素，实现竖排排列 */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.left-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.left-nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2); /* 突出当前页面导航 */
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* 右侧内容区域（承载页面核心业务内容） */
+.right-content {
+    flex: 1; /* 占满剩余所有宽度 */
+    padding: 20px 30px;
+    overflow-y: auto; /* 内容过多时垂直滚动，不溢出 */
+    background-color: #f5f7fa;
+}
+
+/* 通用模块卡片（所有页面共用，消除杂乱感） */
+.module-card {
+    background-color: #f8fafc;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(135, 206, 250, 0.1);
+}
+
+.module-card.green {
+    background-color: #f0fff0; /* baby绿背景，区分不同模块 */
+    box-shadow: 0 3px 12px rgba(152, 251, 152, 0.1);
+}
+
+.module-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0f2fe;
+    color: #2E5EAA; /* 深baby蓝标题，保持风格统一 */
+}
+
+.module-title.green {
+    color: #98FB98; /* baby绿标题，对应绿色模块 */
+    border-bottom-color: #e8ffe8;
+}
+
+/* 通用表单样式（排版规整，不杂乱） */
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.form-row label {
+    width: 120px;
+    text-align: right;
+    color: #666666;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.form-row .form-input {
+    flex: 1;
+    max-width: 300px;
+    padding: 8px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-row .form-input:focus {
+    outline: none;
+    border-color: #adf36d;
+    box-shadow: 0 0 0 2px rgba(46, 94, 170, 0.1);
+}
+
+/* 按钮组样式 */
+.btn-group {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: #2E5EAA;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #234c8f;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.btn-default {
+    background-color: #e0e0e0;
+    color: #333333;
+}
+
+.btn-default:hover {
+    background-color: #d0d0d0;
+    color: #333333;
+    text-decoration: none;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* 通用表格样式 */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.data-table th, .data-table td {
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+}
+
+.data-table th {
+    background-color: #e0f2fe;
+    color: #2E5EAA;
+    font-weight: 600;
+}
+
+.data-table tr:hover {
+    background-color: #f8fafc;
+}
+
+/* 滚动表格容器 */
+.scroll-table {
+    overflow-x: auto; /* 表格过宽时横向滚动 */
+}
+
+/* 提示信息样式 */
+.success-msg {
+    color: #28a745;
+    text-align: center;
+    font-size: 14px;
+}
+
+.error-msg {
+    color: #dc3545;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* 页面标题样式 */
+.page-title {
+    color: #2E5EAA;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
